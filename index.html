@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ControllaLink - controlla un link prima di aprirlo</title>
+  <meta name="description" content="Analizza un link: dominio vero, sottodomini, parametri di tracciamento, rischio. Apri solo dopo conferma.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="container">
+      <h1>ControllaLink</h1>
+      <p class="subtitle">Controlla un link prima di aprirlo. Vedi il dominio vero, i sottodomini, i parametri di tracciamento e il rischio.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="analyze" role="tab" aria-selected="true">Analizza</button>
+      <button class="tab" data-tab="history" role="tab" aria-selected="false">Cronologia</button>
+      <button class="tab" data-tab="account" role="tab" aria-selected="false">Account (opzionale)</button>
+    </nav>
+
+    <section id="tab-analyze" class="tab-panel active">
+      <div class="card">
+        <label for="urlInput" class="label">Incolla il link da controllare</label>
+        <div class="row">
+          <input id="urlInput" type="text" inputmode="url" autocomplete="off" placeholder="https://esempio.com/..." aria-label="Link da controllare">
+          <button id="analyzeBtn" class="btn primary">Analizza</button>
+        </div>
+        <p class="hint">Funziona anche senza schema (es. example.com). Tutto avviene nel browser: nessun dato viene inviato.</p>
+      </div>
+
+      <div id="result" class="result hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="row between">
+          <h2>Cronologia locale</h2>
+          <button id="clearHistory" class="btn small">Svuota</button>
+        </div>
+        <ul id="historyList" class="history"></ul>
+        <p id="historyEmpty" class="hint">Nessun link analizzato.</p>
+      </div>
+    </section>
+
+    <section id="tab-account" class="tab-panel">
+      <div class="card">
+        <h2>Account locale (opzionale)</h2>
+        <p class="hint">L'account è salvato solo in questo browser. La password è salvata come hash (PBKDF2) con salt casuale. Non usare password importanti.</p>
+        <div id="accountStatus" class="status"></div>
+        <div id="authForms">
+          <div class="auth">
+            <h3>Accedi</h3>
+            <input id="loginUser" type="text" placeholder="Nome utente" autocomplete="username">
+            <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+            <button id="loginBtn" class="btn primary">Accedi</button>
+          </div>
+          <div class="auth">
+            <h3>Registrati</h3>
+            <input id="regUser" type="text" placeholder="Nome utente" autocomplete="username">
+            <input id="regPass" type="password" placeholder="Password (min 6)" autocomplete="new-password">
+            <button id="regBtn" class="btn secondary">Crea account</button>
+          </div>
+        </div>
+        <div id="loggedPanel" class="hidden">
+          <p>Accesso effettuato come <strong id="currentUser"></strong>.</p>
+          <button id="logoutBtn" class="btn secondary">Esci</button>
+        </div>
+        <p id="accountMsg" class="msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>ControllaLink &middot; Progetto scolastico &middot; Istituto Tecnico Buonarroti, Trento</p>
+  </footer>
+
+  <!-- Modal conferma apertura -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 id="modalTitle">Conferma apertura</h2>
+      <p id="modalText">Stai per aprire il link in una nuova scheda.</p>
+      <label class="checkbox"><input type="checkbox" id="confirmCheck"> Ho controllato il rischio e voglio aprire il link.</label>
+      <div class="row">
+        <button id="cancelOpen" class="btn secondary">Annulla</button>
+        <button id="doOpen" class="btn primary" disabled>Apri link</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="analyzer.js"></script>
+  <script src="account.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
